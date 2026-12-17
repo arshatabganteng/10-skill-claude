@@ -16,10 +16,14 @@ module.exports = async (req, res) => {
     if (paid && Number(data.base_amount ?? data.amount) !== expectedAmount) {
       return res.status(409).json({ error: 'Nominal transaksi tidak cocok.' });
     }
+    const driveUrl = process.env.GOOGLE_DRIVE_URL;
+    if (paid && (!driveUrl || !/^https:\/\/drive\.google\.com\//i.test(driveUrl))) {
+      return res.status(503).json({ error: 'Pembayaran terverifikasi, tetapi link Google Drive belum dikonfigurasi.' });
+    }
     return res.status(200).json({
       paid,
       status: data.status || 'Pending',
-      download_url: paid ? process.env.GOOGLE_DRIVE_URL : undefined
+      download_url: paid ? driveUrl : undefined
     });
   } catch (error) {
     return res.status(502).json({ error: 'Tidak dapat memverifikasi pembayaran.' });
