@@ -12,10 +12,9 @@
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="#">CLAUDE<span>SKILLS</span>.</a><nav class="navlinks"><a href="#skills">Skills</a><a href="#cara">Cara kerja</a><a href="#checkout">Paket</a></nav><a class="pill" href="#skills">Jelajahi skills ↗</a></header>
+<header class="wrap nav"><a class="brand" href="#">CLAUDE<span>SKILLS</span>.</a><nav class="navlinks"><a href="#cara">Cara kerja</a><a href="#checkout">Paket</a></nav><a class="pill" href="#checkout">Beli paket ↗</a></header>
 <main>
-<section class="wrap hero"><div><div class="eyebrow">10 curated Claude skills</div><h1>Upgrade cara kerja AI.<br><em>Lebih terarah.</em></h1><p>Kumpulan 10 Claude Skills dalam satu paket untuk membantu menyusun workflow, riset, menulis, analisis, dan pekerjaan kreatif dengan lebih terstruktur.</p><div class="actions"><a class="btn primary" href="#checkout">Lihat paket lengkap ↗</a><a class="btn secondary" href="#skills">Jelajahi 10 skills</a></div><div class="features"><span>10 file skill</span><span>Akses digital</span><span>Download Drive</span></div></div><div class="hero-art"><div class="orb"></div><div class="floatcard fc1"><strong>10 Skills</strong>One focused collection</div><div class="floatcard fc2"><strong>Claude AI</strong>Workflow toolkit</div><div class="floatcard fc3"><strong>01 — 10</strong>Ready to explore</div></div></section>
-<section class="section wrap" id="skills"><div class="section-head"><div><div class="eyebrow">The collection</div><h2>10 skills dalam satu tempat</h2><p class="sub">Nama dan ringkasan di bawah adalah label sementara. Ganti sesuai isi file skill asli sebelum dipublikasikan.</p></div></div><div class="grid" id="skillGrid"></div></section>
+<section class="wrap hero"><div><div class="eyebrow">10 curated Claude skills</div><h1>Upgrade cara kerja AI.<br><em>Lebih terarah.</em></h1><p>Kumpulan 10 Claude Skills dalam satu paket untuk membantu menyusun workflow, riset, menulis, analisis, dan pekerjaan kreatif dengan lebih terstruktur.</p><div class="actions"><a class="btn primary" href="#checkout">Lihat paket lengkap ↗</a></div><div class="features"><span>10 file skill</span><span>Akses digital</span><span>Download Drive</span></div></div><div class="hero-art"><div class="orb"></div><div class="floatcard fc1"><strong>10 Skills</strong>One focused collection</div><div class="floatcard fc2"><strong>Claude AI</strong>Workflow toolkit</div><div class="floatcard fc3"><strong>01 — 10</strong>Ready to explore</div></div></section>
 <section class="section wrap" id="checkout"><div class="eyebrow">Complete bundle</div><h2>Dapatkan seluruh koleksi</h2><div class="bundle"><div><h3>Claude Skills — Complete Pack</h3><p>Satu kali pembelian untuk akses ke folder koleksi 10 skill. Link download diberikan setelah status pembayaran berhasil diverifikasi.</p><div class="features"><span>10 Claude Skills</span><span>Digital download</span><span>One-time purchase</span></div></div><div><div class="price" id="priceLabel">Harga ditentukan penjual</div><button class="btn primary" id="buyBtn">Beli paket sekarang →</button><div class="notice">Checkout menggunakan AirPay Gateway (QRIS). Akses diberikan setelah pembayaran diverifikasi server.</div></div></div></section>
 <section class="section wrap" id="cara"><div class="eyebrow">Simple process</div><h2>Cara mendapatkan skill</h2><div class="steps"><article class="step"><b>01 / PILIH</b><h3>Pilih paket</h3><p>Periksa koleksi dan lanjutkan ke proses checkout.</p></article><article class="step"><b>02 / BAYAR</b><h3>Selesaikan pembayaran</h3><p>Selesaikan pembayaran QRIS melalui halaman AirPay.</p></article><article class="step"><b>03 / DOWNLOAD</b><h3>Akses folder Drive</h3><p>Link unduhan muncul setelah server memverifikasi pembayaran.</p></article></div></section>
 </main><footer><div class="wrap">© <span id="year"></span> ClaudeSkills. Digital tools collection. <span style="float:right">Powered by AirPay Gateway</span></div></footer>
@@ -23,18 +22,6 @@
 
 <script>
 (async()=>{try{const c=await fetch('/api/payment/config').then(r=>r.json());if(c.price)document.getElementById('priceLabel').textContent=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(c.price);}catch(e){}})();
-const skills=[
-['01','Prompt & Workflow Planner','Susun langkah kerja Claude dengan alur yang lebih jelas.'],
-['02','Research Assistant','Bantu merapikan proses riset dan rangkuman informasi.'],
-['03','Content Writer','Buat kerangka dan draf konten secara terstruktur.'],
-['04','Code Assistant','Bantu memahami dan merencanakan pekerjaan coding.'],
-['05','Data Analyst','Susun pendekatan analisis dan interpretasi data.'],
-['06','Document Specialist','Rapikan dokumen, brief, dan laporan.'],
-['07','Marketing Strategist','Bantu menyusun ide dan rencana pemasaran.'],
-['08','Creative Brainstormer','Kembangkan ide dan konsep kreatif.'],
-['09','Learning Companion','Susun materi belajar dan penjelasan bertahap.'],
-['10','Productivity Assistant','Bantu mengatur prioritas dan tugas harian.']];
-document.getElementById('skillGrid').innerHTML=skills.map(s=>'<article class="skill"><div class="num">SKILL / '+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></article>').join('');
 document.getElementById('year').textContent=new Date().getFullYear();
 const modal=document.getElementById('checkoutModal'),statusEl=document.getElementById('checkoutStatus');
 document.getElementById('buyBtn').onclick=()=>{modal.classList.add('show');statusEl.textContent='';};
