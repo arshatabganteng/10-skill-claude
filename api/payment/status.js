@@ -23,6 +23,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       paid,
       status: data.status || 'Pending',
+      total_amount: paid ? expectedAmount : undefined,
       download_url: paid ? driveUrl : undefined
     });
   } catch (error) {
