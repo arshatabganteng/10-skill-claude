@@ -20,8 +20,20 @@
 <section class="section wrap" id="cara"><div class="eyebrow">Simple process</div><h2>Cara mendapatkan skill</h2><div class="steps"><article class="step"><b>01 / PILIH</b><h3>Pilih paket</h3><p>Periksa koleksi dan lanjutkan ke proses checkout.</p></article><article class="step"><b>02 / BAYAR</b><h3>Selesaikan pembayaran</h3><p>Bayar melalui metode yang tersedia di halaman resmi Midtrans.</p></article><article class="step"><b>03 / DOWNLOAD</b><h3>Akses folder Drive</h3><p>Link unduhan muncul setelah server memverifikasi pembayaran.</p></article></div></section>
 </main><footer><div class="wrap">© <span id="year"></span> ClaudeSkills. Digital tools collection. <span style="float:right">Powered by Midtrans checkout</span></div></footer>
 <div class="modal" id="checkoutModal"><div class="dialog"><button class="close" id="closeModal" aria-label="Tutup">×</button><h2>Mulai checkout</h2><p>Masukkan nama dan email untuk detail transaksi.</p><label>Nama</label><input class="field" id="buyerName" maxlength="80" placeholder="Nama kamu"><label>Email</label><input class="field" id="buyerEmail" type="email" maxlength="120" placeholder="nama@email.com"><button class="btn primary" style="width:100%" id="continuePay">Lanjut ke pembayaran →</button><div class="status" id="checkoutStatus" role="status"></div><div class="notice">Jangan tutup halaman sebelum transaksi selesai.</div></div></div>
-<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="MIDTRANS_CLIENT_KEY_PLACEHOLDER"></script>
+
 <script>
+async function loadMidtrans(){
+ if(window.snap)return;
+ const cfg=await fetch('/api/payment/config').then(r=>r.json());
+ if(!cfg.client_key)throw new Error('Midtrans belum dikonfigurasi.');
+ const script=document.createElement('script');
+ script.src=(cfg.production?'https://app.midtrans.com':'https://app.sandbox.midtrans.com')+'/snap/snap.js';
+ script.setAttribute('data-client-key',cfg.client_key);
+ document.head.appendChild(script);
+ await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=()=>reject(new Error('Gagal memuat halaman pembayaran.'));});
+ if(cfg.price)document.getElementById('priceLabel').textContent=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(cfg.price);
+}
+(async()=>{try{const c=await fetch('/api/payment/config').then(r=>r.json());if(c.price)document.getElementById('priceLabel').textContent=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(c.price);}catch(e){}})();
 const skills=[
 ['01','Prompt & Workflow Planner','Susun langkah kerja Claude dengan alur yang lebih jelas.'],
 ['02','Research Assistant','Bantu merapikan proses riset dan rangkuman informasi.'],
@@ -45,7 +57,7 @@ document.getElementById('continuePay').onclick=async()=>{
  try{
   const r=await fetch('/api/payment/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email})});
   const data=await r.json();if(!r.ok)throw new Error(data.error||'Transaksi gagal dibuat.');
-  if(!window.snap)throw new Error('Midtrans belum dikonfigurasi. Silakan coba lagi nanti.');
+  await loadMidtrans();
   window.snap.pay(data.token,{onSuccess:()=>{statusEl.textContent='Pembayaran diterima. Memverifikasi transaksi...';location.href='/?order_id='+encodeURIComponent(data.order_id)+'#download';},onPending:()=>{statusEl.textContent='Menunggu pembayaran. Simpan nomor pesanan: '+data.order_id;},onError:()=>{statusEl.textContent='Pembayaran belum berhasil. Coba lagi.';},onClose:()=>{statusEl.textContent='Checkout ditutup. Kamu bisa melanjutkan kembali.';}});
  }catch(e){statusEl.textContent=e.message;}finally{btn.disabled=false;}
 };
